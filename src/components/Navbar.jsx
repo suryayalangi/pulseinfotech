@@ -35,8 +35,9 @@ export default function Navbar({ activeSection = 'Home', setActiveSection = () =
             background: "linear-gradient(135deg, #7C3AED, #A78BFA)",
             display: "flex", alignItems: "center", justifyContent: "center",
             fontSize: 18, fontWeight: 800, fontFamily: "var(--font-head)",
+            minWidth: 38,
           }}>S</div>
-          <span style={{ fontFamily: "var(--font-head)", fontWeight: 700, fontSize: 18 }}>
+          <span style={{ fontFamily: "var(--font-head)", fontWeight: 700, fontSize: "clamp(14px, 2vw, 18px)" }}>
             IT <span style={{ color: "var(--cyan)" }}>Solutions</span>
           </span>
         </div>
@@ -66,11 +67,13 @@ export default function Navbar({ activeSection = 'Home', setActiveSection = () =
           {/* Hamburger */}
           <button onClick={() => setMenuOpen(!menuOpen)}
             style={{
-              background: "none", border: "1px solid rgba(0,0,0,0.15)", borderRadius: 8,
+              background: "none", border: "1.5px solid rgba(0,0,0,0.15)", borderRadius: 8,
               padding: "8px 10px", cursor: "pointer", color: "#1A1A1A", fontSize: 18,
               display: "none",
+              transition: "all 0.3s",
             }}
-            className="show-mobile">☰</button>
+            className="show-mobile"
+            title="Toggle menu">☰</button>
         </div>
       </nav>
 
@@ -80,16 +83,29 @@ export default function Navbar({ activeSection = 'Home', setActiveSection = () =
         <button onClick={() => setMenuOpen(false)} style={{
           position: "absolute", top: 20, right: 20,
           background: "none", border: "none", color: "#1A1A1A", fontSize: 22, cursor: "pointer",
-        }}>✕</button>
+          padding: "4px 8px",
+          transition: "transform 0.2s",
+        }}
+        onMouseEnter={e => e.target.style.transform = "rotate(90deg)"}
+        onMouseLeave={e => e.target.style.transform = "rotate(0deg)"}
+        >✕</button>
         {NAV_LINKS.map(link => (
           <span key={link} onClick={() => handleNavClick(link)} style={{
-            padding: "12px 16px", borderRadius: 10, cursor: "pointer",
+            padding: "14px 16px", borderRadius: 10, cursor: "pointer",
             color: activeSection === link ? "#7C3AED" : "#666666",
             background: activeSection === link ? "rgba(124,58,237,0.08)" : "transparent",
             fontWeight: activeSection === link ? 600 : 500, 
-            fontSize: 15, transition: "all 0.2s",
+            fontSize: "clamp(13px, 3vw, 15px)", 
+            transition: "all 0.2s",
+            display: "block",
+            textAlign: "left",
           }}>{link}</span>
         ))}
+        <div style={{ height: 1, background: "rgba(0,0,0,0.08)", margin: "12px 0" }} />
+        <button className="btn-primary" onClick={() => handleNavClick('Contact')} 
+          style={{ width: "100%", margin: "12px 0", border: "none", cursor: "pointer" }}>
+          Get Free Quote
+        </button>
       </div>
     </>
   );
